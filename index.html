@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobLog - Track Your Applications</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">JobLog</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+  </nav>
+
+  <!-- Header -->
+  <header id="home">
+    <h1>JobLog</h1>
+    <p>Track your job applications in one place.</p>
+  </header>
+
+  <main>
+    <!-- Add New Application -->
+    <section class="form-section">
+      <h2>Add New Application</h2>
+      <form id="jobForm">
+        <input type="text" id="company" placeholder="Company Name" required />
+        <input type="text" id="role" placeholder="Job Title / Role" required />
+        <input type="date" id="date" required />
+        <select id="status">
+          <option value="Applied">Applied</option>
+          <option value="Interviewing">Interviewing</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Offer">Offer</option>
+        </select>
+        <button type="submit">Add Application</button>
+      </form>
+    </section>
+
+    <!-- Search + Filter -->
+    <section class="filter-section">
+      <input type="text" id="searchInput" placeholder="Search by company or role..." />
+      <select id="filterStatus">
+        <option value="All">All Statuses</option>
+        <option value="Applied">Applied</option>
+        <option value="Interviewing">Interviewing</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Offer">Offer</option>
+      </select>
+    </section>
+
+    <!-- Applications List -->
+    <section class="list-section">
+      <h2>Your Applications</h2>
+      <div id="jobList" class="job-list"></div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="about-section">
+      <h2>About Us</h2>
+      <p>
+        JobLog is a lightweight, personal job application tracker built with
+        simplicity and productivity in mind. Manage your job search efficiently and
+        keep all applications organized in one place.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>2025 | JobLog</p>
+    <p>Made by Harry Mofoka</p>
+  </footer>
+
+  <!-- Scroll Up Button -->
+  <button id="scrollUpBtn" aria-label="Scroll to top">⬆</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
