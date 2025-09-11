@@ -22,7 +22,7 @@ Technologies Used
 
 Installation and Usage
 1. Clone the repository:
-"git clone <repository_url>"
+"git clone (https://github.com/HarryMofoka/mini-JobLog)"
 2. Navigate to the project folder:
 "cd joblog"
 3. Open index.html in your preferred browser.
