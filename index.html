@@ -3,81 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JobLog - Track Your Applications</title>
+  <meta name="description" content="JobLog — Track job applications, interview stages, notes, summary analytics, and CSV/JSON exports with accessible dark/light themes." />
+  <meta property="og:title" content="JobLog — Job Application Tracker" />
+  <meta property="og:description" content="Organize your job search with status tracking, search, filtering, analytics, and CSV/JSON backups." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EJ%3C/text%3E%3C/svg%3E" />
+  <title>JobLog — Job Application Tracker</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Navbar -->
-  <nav class="navbar">
-    <div class="logo">JobLog</div>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About Us</a></li>
-    </ul>
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
-  </nav>
+  <header class="navbar">
+    <div class="nav-brand">
+      <h1>JobLog</h1>
+    </div>
 
-  <!-- Header -->
-  <header id="home">
-    <h1>JobLog</h1>
-    <p>Track your job applications in one place.</p>
+    <button
+      type="button"
+      id="hamburger"
+      class="hamburger"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="navLinks"
+    >
+      ☰
+    </button>
+
+    <nav id="navLinks" class="nav-links" aria-label="Primary actions">
+      <button type="button" id="themeToggle" class="btn btn-ghost">🌙 Theme</button>
+      <button type="button" id="exportCsvBtn" class="btn btn-ghost">Export CSV</button>
+      <button type="button" id="exportJsonBtn" class="btn btn-ghost">Export JSON</button>
+      <label class="btn btn-ghost file-btn">
+        Import JSON
+        <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+      </label>
+    </nav>
   </header>
 
-  <main>
-    <!-- Add New Application -->
-    <section class="form-section">
-      <h2>Add New Application</h2>
-      <form id="jobForm">
-        <input type="text" id="company" placeholder="Company Name" required />
-        <input type="text" id="role" placeholder="Job Title / Role" required />
-        <input type="date" id="date" required />
-        <select id="status">
-          <option value="Applied">Applied</option>
-          <option value="Interviewing">Interviewing</option>
-          <option value="Rejected">Rejected</option>
-          <option value="Offer">Offer</option>
-        </select>
-        <button type="submit">Add Application</button>
+  <main class="container">
+    <p id="storageBanner" class="error-banner" role="alert" hidden></p>
+
+    <section class="summary-bar" aria-label="Application summary metrics">
+      <div class="kpi"><span class="kpi-label">Total</span><strong id="kpiTotal">0</strong></div>
+      <div class="kpi"><span class="kpi-label">Applied</span><strong id="kpiApplied">0</strong></div>
+      <div class="kpi"><span class="kpi-label">Interviewing</span><strong id="kpiInterviewing">0</strong></div>
+      <div class="kpi"><span class="kpi-label">Offers</span><strong id="kpiOffer">0</strong></div>
+      <div class="kpi"><span class="kpi-label">Rejected</span><strong id="kpiRejected">0</strong></div>
+    </section>
+
+    <section class="card-panel" aria-labelledby="formHeading">
+      <h2 id="formHeading">Add Job Application</h2>
+      <form id="jobForm" class="job-form" novalidate>
+        <div class="field">
+          <label for="company">Company</label>
+          <input type="text" id="company" placeholder="e.g. Acme Corp" required maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="role">Role</label>
+          <input type="text" id="role" placeholder="e.g. Frontend Engineer" required maxlength="100" />
+        </div>
+        <div class="field">
+          <label for="date">Date Applied</label>
+          <input type="date" id="date" required />
+        </div>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="Applied">Applied</option>
+            <option value="Interviewing">Interviewing</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="jobUrl">Job Posting URL (optional)</label>
+          <input type="url" id="jobUrl" placeholder="https://company.com/careers/..." />
+        </div>
+        <div class="field">
+          <label for="notes">Notes (optional)</label>
+          <input type="text" id="notes" placeholder="Recruiter contact, salary band, next steps..." maxlength="240" />
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="submitBtn" class="btn btn-primary">Add Application</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-ghost" hidden>Cancel Edit</button>
+        </div>
       </form>
+      <p id="formError" class="error-banner" role="alert" hidden></p>
     </section>
 
-    <!-- Search + Filter -->
-    <section class="filter-section">
-      <input type="text" id="searchInput" placeholder="Search by company or role..." />
-      <select id="filterStatus">
-        <option value="All">All Statuses</option>
-        <option value="Applied">Applied</option>
-        <option value="Interviewing">Interviewing</option>
-        <option value="Rejected">Rejected</option>
-        <option value="Offer">Offer</option>
-      </select>
-    </section>
+    <section class="card-panel" aria-label="Tracked applications">
+      <div class="filter-bar">
+        <div class="field">
+          <label for="searchInput" class="sr-only">Search applications</label>
+          <input type="search" id="searchInput" placeholder="Search company, role, or notes..." />
+        </div>
+        <div class="field">
+          <label for="filterStatus" class="sr-only">Filter by status</label>
+          <select id="filterStatus">
+            <option value="all">All Statuses</option>
+            <option value="Applied">Applied</option>
+            <option value="Interviewing">Interviewing</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sortBy" class="sr-only">Sort applications</label>
+          <select id="sortBy">
+            <option value="date-desc">Newest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="company-asc">Company (A–Z)</option>
+          </select>
+        </div>
+      </div>
 
-    <!-- Applications List -->
-    <section class="list-section">
-      <h2>Your Applications</h2>
-      <div id="jobList" class="job-list"></div>
-    </section>
-
-    <!-- About Us -->
-    <section id="about" class="about-section">
-      <h2>About Us</h2>
-      <p>
-        JobLog is a lightweight, personal job application tracker built with
-        simplicity and productivity in mind. Manage your job search efficiently and
-        keep all applications organized in one place.
-      </p>
+      <div id="jobList" class="job-list" aria-live="polite"></div>
     </section>
   </main>
 
-  <footer>
-    <p>2025 | JobLog</p>
-    <p>Made by Harry Mofoka</p>
-  </footer>
-
-  <!-- Scroll Up Button -->
-  <button id="scrollUpBtn" aria-label="Scroll to top">⬆</button>
-
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>
