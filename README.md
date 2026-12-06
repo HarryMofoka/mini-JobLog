@@ -1,46 +1,35 @@
-<h1>JobLog</h1>
-JobLog is a web-based application that allows users to efficiently track their job applications in one place. 
-Built with HTML, CSS, and JavaScript, this lightweight app helps job seekers manage their applications, filter 
-and search them, and keep an organized record of their job search progress.
+# JobLog — Mini Job Application Tracker
 
-Features
-- Add Job Applications: Record company name, role, application date, and status.
-- Dynamic List: View all applications in a card-based layout.
-- Update Status: Change the status of each application directly from the list.
-- Search & Filter: Quickly find applications by company name, role, or status.
-- Responsive Design: Fully optimized for desktops, tablets, and mobile devices.
-- Hamburger Menu: Mobile-friendly navigation with smooth slide-in animation.
-- Scroll to Top: A scroll-up button appears after scrolling to easily return to the top.
-- Persistent Storage: Applications are saved in the browser using LocalStorage.
+An accessible, zero-dependency job application tracker with ID-safe status updates, full CRUD, summary KPIs, dark/light theme, and formula-safe CSV/JSON backups.
 
-Technologies Used
-- HTML5: Semantic markup for content structure.
+---
 
-- CSS3: Modern styling, flexbox/grid layout, and responsive design.
+## Features
 
-- JavaScript: DOM manipulation, event handling, LocalStorage for data persistence.
+- **Full Application CRUD:** Add, edit, update status, and delete job applications with optional job posting URLs and notes.
+- **KPI Summary & Filtering:** Live counters for Total, Applied, Interviewing, Offers, and Rejected, plus search, status filtering, and sorting (Newest, Oldest, Company A–Z).
+- **Safe Data Portability:** Export CSV (with formula-injection neutralization) and JSON backups, plus deduplicating JSON import and automatic migration from legacy `"applications"` storage.
+- **Accessible & Responsive:** Semantic `<label>` / `aria-label` controls, `:focus-visible` outlines, smooth mobile drawer (`Escape` + outside click), and persistent Dark/Light theme respecting `prefers-color-scheme`.
 
-Installation and Usage
-1. Clone the repository:
-"git clone (https://github.com/HarryMofoka/mini-JobLog)"
-2. Navigate to the project folder:
-"cd joblog"
-3. Open index.html in your preferred browser.
-4. Start adding applications, filter, and search as needed.
-5. No server setup is required; this is a static web application.
+---
 
-Project Structure
-index.html – Main HTML file containing the layout and structure of the app.
-style.css – CSS file for styling, responsive design, and animations.
-script.js – JavaScript file for DOM manipulation, application logic, search/filter functionality, and LocalStorage integration.
+## Getting Started
 
+```bash
+git clone https://github.com/HarryMofoka/mini-JobLog.git
+cd mini-JobLog
+npm run serve
+```
 
+## Testing
 
-Future Enhancements
-- Implement dark mode toggle for improved accessibility and user preference.
-- Allow editing and deleting of existing applications.
-- Add notifications or reminders for upcoming interviews or deadlines.
-- Export application data to CSV or PDF.
+```bash
+npm run lint
+npm test
+```
 
-License
-This project is open-source and available under the MIT License.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for architecture details.
+
+## License
+
+Licensed under the [MIT License](LICENSE).

@@ -1,0 +1,13 @@
+{
+  "name": "mini-joblog",
+  "version": "2.0.0",
+  "description": "JobLog — Accessible job application tracker with status filtering, KPI analytics, dark/light mode, and safe CSV/JSON backups.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "node --check src/jobStore.js && node --check script.js && node --check tests/joblog.test.mjs",
+    "test": "node --test tests/joblog.test.mjs",
+    "serve": "npx --yes serve ."
+  },
+  "license": "MIT"
+}
